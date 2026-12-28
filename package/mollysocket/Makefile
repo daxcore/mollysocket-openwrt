@@ -4,15 +4,18 @@ PKG_NAME:=mollysocket
 PKG_VERSION:=1.7.1
 PKG_RELEASE:=1
 
-PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://codeload.github.com/mollyim/mollysocket/tar.gz/$(PKG_VERSION)?
-PKG_HASH:=b380faf8ca526e92bcbc121d8ac35b88945a6f62b4602dea0df6f7c1f6bfaac7
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-vendor.tar.zst
+PKG_SOURCE_URL:=@OPENWRT
+PKG_SOURCE_PROTO:=cargo-vendor-github
+PKG_VENDOR_REPO:=mollyim/mollysocket
+PKG_VENDOR_TAG:=$(PKG_VERSION)
+PKG_VENDOR_HASH:=b380faf8ca526e92bcbc121d8ac35b88945a6f62b4602dea0df6f7c1f6bfaac7
+PKG_HASH:=5124369b28659c8bf4c56d706c8110e030f28e516cea4d2ddb566d1c08ede5f8
 
 PKG_MAINTAINER:=Rosa Hase <github@smnx.addy.io>
 PKG_LICENSE:=AGPL-3.0-only
 PKG_LICENSE_FILES:=LICENSE
 
-PKG_BUILD_DEPENDS:=rust/host
 PKG_BUILD_PARALLEL:=1
 
 include $(INCLUDE_DIR)/package.mk
@@ -25,7 +28,7 @@ define Package/mollysocket
   URL:=https://github.com/mollyim/mollysocket
   # These targets lack native 64-bit atomics (AtomicU64), required by a dependency
   # https://github.com/tikv/rust-prometheus/issues/565
-  DEPENDS:=$(RUST_ARCH_DEPENDS) @!(mips||mipsel||powerpc) +libopenssl +libsqlite3
+  DEPENDS:=$(RUST_PKG_DEPENDS) @!(mips||mipsel||powerpc) +libopenssl +libsqlite3
 endef
 
 define Package/mollysocket/description
